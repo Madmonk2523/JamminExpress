@@ -15,9 +15,9 @@ if(menu&&nav){
 }
 const filename=location.pathname.split("/").pop()||"index.html";
 $$(".main-nav a").forEach(a=>{if(a.getAttribute("href")===filename)a.setAttribute("aria-current","page")});
-const head=$(".header"),progress=$(".progress span");
+const head=$(".header");
 let ticking=false;
-const scrollUpdate=()=>{head?.classList.toggle("scrolled",scrollY>20);if(progress){const max=Math.max(1,document.documentElement.scrollHeight-innerHeight);progress.style.transform="scaleX("+Math.min(1,Math.max(0,scrollY/max))+")"}ticking=false};
+const scrollUpdate=()=>{head?.classList.toggle("scrolled",scrollY>20);ticking=false};
 addEventListener("scroll",()=>{if(!ticking){ticking=true;requestAnimationFrame(scrollUpdate)}},{passive:true});
 addEventListener("resize",scrollUpdate,{passive:true});scrollUpdate();
 const year=$("#year");if(year)year.textContent=new Date().getFullYear();
@@ -120,4 +120,49 @@ if(form){
   location.href="mailto:jason@jamminexpress.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(lines.join("\n"));
  });
 }
+})();
+// One scroll-driven scene at a time, with explicit controls and a static fallback.
+(()=>{
+  const story=document.querySelector('[data-event-story]');
+  if(!story) return;
+  const mode=matchMedia('(prefers-reduced-motion: no-preference) and (min-height: 530px)');
+  if(!window.CSS?.supports('position','sticky')) return;
+  const track=story.querySelector('.event-story-track'), sticky=story.querySelector('.event-story-sticky');
+  const scenes=[...story.querySelectorAll('.event-scene')], controls=story.querySelector('.event-story-controls');
+  const buttons=[...controls.querySelectorAll('button')];
+  let active=-1,manual=null,raf=0;
+  const show=i=>{
+    if(active===i) return;
+    active=i;
+    scenes.forEach((scene,j)=>{
+      scene.classList.toggle('is-active',i===j);
+      scene.setAttribute('aria-hidden',String(i!==j));
+      buttons[j].setAttribute('aria-pressed',String(i===j));
+    });
+  };
+  const update=()=>{
+    raf=0;
+    if(!mode.matches) return;
+    if(manual!==null&&Math.abs(scrollY-manual)<32) return;
+    manual=null;
+    const pin=parseFloat(getComputedStyle(sticky).top)||0;
+    const bounds=track.getBoundingClientRect();
+    const available=Math.max(1,bounds.height-sticky.offsetHeight);
+    const t=Math.min(.999,Math.max(0,(pin-bounds.top)/available));
+    show(Math.floor(t*scenes.length));
+  };
+  const queue=()=>{if(!raf)raf=requestAnimationFrame(update)};
+  const configure=()=>{
+    active=-1;
+    manual=null;
+    story.classList.toggle('is-scroll',mode.matches);
+    controls.hidden=!mode.matches;
+    if(mode.matches){show(0);queue();}
+    else scenes.forEach(scene=>{scene.removeAttribute('aria-hidden');scene.classList.remove('is-active')});
+  };
+  buttons.forEach((button,i)=>button.addEventListener('click',()=>{manual=scrollY;show(i)}));
+  mode.addEventListener('change',configure);
+  window.addEventListener('resize',queue,{passive:true});
+  window.addEventListener('scroll',queue,{passive:true});
+  configure();
 })();
