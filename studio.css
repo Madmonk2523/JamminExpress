@@ -231,3 +231,10 @@ body:not(.je-home) .photo-masthead.je-split p{margin:18px 0 0}
  .je-service-film{min-height:175px;aspect-ratio:16/9}
 }
 .je-field-label{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 5px}
+
+/* The shorter chair-lift clip belongs with the mitzvah details, not the homepage. */
+.event-row figure.je-mitzvah-film{width:100%;aspect-ratio:3/2;min-height:195px}
+.event-row figure.je-mitzvah-film img{transform:none;object-position:var(--je-focus,50% 50%)}
+.je-mitzvah-film .je-film-toggle{z-index:2}
+.je-mitzvah-recap{margin-inline-start:18px}
+@media(max-width:480px){.je-mitzvah-recap{display:flex;margin-inline-start:0}}

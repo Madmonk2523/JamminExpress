@@ -81,11 +81,12 @@
   opener.addEventListener('click', (event) => {
     event.preventDefault();
     dialog.showModal();
+    dialog.dispatchEvent(new Event('recapchange'));
     player.play().catch(() => {});
   });
   dialog.querySelector('[data-close-recap]').addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', (event) => {if (event.target === dialog) dialog.close();});
-  dialog.addEventListener('close', () => {player.pause();opener.focus({preventScroll:true});});
+  dialog.addEventListener('close', () => {player.pause();opener.focus({preventScroll:true});dialog.dispatchEvent(new Event('recapchange'));});
 })();
 
 /* Decorative, silent footage. The still image stays usable if motion is
@@ -93,12 +94,13 @@
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const connection = navigator.connection;
+  const recap = document.querySelector('.je-film-dialog');
   document.querySelectorAll('[data-background-film]').forEach(frame => {
     const video = frame.querySelector('video');
     const button = frame.querySelector('button');
     let visible = false, override = false, disabled = false;
     let userPaused = false, pending = false, attempt = 0;
-    const shouldPlay = () => visible && !document.hidden && !userPaused && !disabled &&
+    const shouldPlay = () => visible && !document.hidden && !recap?.open && !userPaused && !disabled &&
       (override || (!reduce.matches && !connection?.saveData && !/^(slow-)?2g$/.test(connection?.effectiveType || '')));
     const showState = moving => {
       frame.classList.toggle('is-moving', moving);
@@ -144,6 +146,7 @@
       }, {threshold:.01}).observe(frame);
     }
     document.addEventListener('visibilitychange', sync);
+    recap?.addEventListener('recapchange', sync);
     reduce.addEventListener('change', () => { override = false; sync(); });
     connection?.addEventListener?.('change', sync);
     button.hidden = false;

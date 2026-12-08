@@ -77,3 +77,7 @@ Portledge Ping Pong provided the reference for strong type and useful interactio
 ## December 8 background media pass
 
 The homepage background and Services film panel use different silent excerpts from the supplied “Ryker’s Bar Mitzvah Recap.” They are presented as footage from a Jammin’ Express event, not as footage from Big Justice’s party. The opening frames also serve as fallback stills. The four interior mastheads use distinct existing event photographs; the home closing section uses a dance-floor photo. Headlines and controls stay in their own layout areas rather than covering subjects. The longer source video remains private.
+
+## Homepage overview update
+
+The homepage now leads with a short overview edited from Jason’s real event footage. It highlights the different parts of Jammin’ Express’s work, not a claim to show multiple events. The earlier chair-lift loop and the longer playable mitzvah excerpt moved to Events → Mitzvahs. The supplied original is not published.
