@@ -87,3 +87,65 @@
   dialog.addEventListener('click', (event) => {if (event.target === dialog) dialog.close();});
   dialog.addEventListener('close', () => {player.pause();opener.focus({preventScroll:true});});
 })();
+
+/* Decorative, silent footage. The still image stays usable if motion is
+   disabled, the connection is metered, or the browser refuses autoplay. */
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const connection = navigator.connection;
+  document.querySelectorAll('[data-background-film]').forEach(frame => {
+    const video = frame.querySelector('video');
+    const button = frame.querySelector('button');
+    let visible = false, override = false, disabled = false;
+    let userPaused = false, pending = false, attempt = 0;
+    const shouldPlay = () => visible && !document.hidden && !userPaused && !disabled &&
+      (override || (!reduce.matches && !connection?.saveData && !/^(slow-)?2g$/.test(connection?.effectiveType || '')));
+    const showState = moving => {
+      frame.classList.toggle('is-moving', moving);
+      const label = moving ? 'Pause background video' : 'Play background video';
+      button.setAttribute('aria-label', label);
+      button.title = label;
+    };
+    const sync = () => {
+      if (!shouldPlay()) {
+        if (pending) { pending = false; attempt++; }
+        video.pause();
+        showState(false);
+        return;
+      }
+      if (pending || !video.paused) return;
+      const current = ++attempt;
+      video.muted = true;
+      if (!video.getAttribute('src')) video.src = video.dataset.src;
+      pending = true;
+      video.play().catch(() => { if (current === attempt) showState(false); })
+        .finally(() => { if (current === attempt) pending = false; });
+    };
+    video.addEventListener('playing', () => {
+      if (shouldPlay()) { frame.classList.add('has-played'); showState(true); }
+      else video.pause();
+    });
+    video.addEventListener('pause', () => { if (video.paused) showState(false); });
+    video.addEventListener('error', () => {
+      disabled = true;
+      frame.classList.remove('has-played');
+      showState(false);
+      button.hidden = true;
+    });
+    button.addEventListener('click', () => {
+      if (!video.paused || pending) userPaused = true;
+      else { userPaused = false; override = true; visible = true; }
+      sync();
+    });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting;
+        sync();
+      }, {threshold:.01}).observe(frame);
+    }
+    document.addEventListener('visibilitychange', sync);
+    reduce.addEventListener('change', () => { override = false; sync(); });
+    connection?.addEventListener?.('change', sync);
+    button.hidden = false;
+  });
+})();

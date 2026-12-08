@@ -73,3 +73,7 @@ Keep visible photographer marks. Confirm permitted use and credits with Jason be
 The Gallery includes all 58 distinct still images from the renewed Dropbox transfer and five existing photos. Reused web copies and new WebP exports retain the visible photographer marks. The homepage has one click-to-play 14-second silent excerpt from Jason’s supplied bar mitzvah recap; the long source file is not published. Confirm permissions and photo credits before wider distribution.
 
 Portledge Ping Pong provided the reference for strong type and useful interaction. Event Factor and Rock With U were reviewed for how entertainment companies organize types of events and showcase their work. No reference-site code, copy, or photos were reused. The existing inquiry keeps its explicitly labeled email-compose behavior; no delivery provider or live form transport was added.
+
+## December 8 background media pass
+
+The homepage background and Services film panel use different silent excerpts from the supplied “Ryker’s Bar Mitzvah Recap.” They are presented as footage from a Jammin’ Express event, not as footage from Big Justice’s party. The opening frames also serve as fallback stills. The four interior mastheads use distinct existing event photographs; the home closing section uses a dance-floor photo. Headlines and controls stay in their own layout areas rather than covering subjects. The longer source video remains private.
