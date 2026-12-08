@@ -188,3 +188,6 @@ body:not(.je-home) .end-cta{background:#153854}
  .je-page-index .shell{padding-block:13px}
  .je-archive-head{gap:7px}
 }
+/* Hand-checked portrait crops; the lightbox still displays the full photograph. */
+.gallery-tile[data-gallery="10"] img{object-position:50% 24%}
+.gallery-tile[data-gallery="56"] img{object-position:50% 23%}
