@@ -23,7 +23,7 @@ addEventListener("resize",scrollUpdate,{passive:true});scrollUpdate();
 const year=$("#year");if(year)year.textContent=new Date().getFullYear();
 // Scroll cinematography, native browser APIs only. No pinned sections,
 // third-party animation code, or invisible content.
-if(!reduce){
+if(!reduce&&!document.body.classList.contains("je-home")){
  const enter=[...new Set($$("[data-enter], .event-row figure, .service-row figure, .gallery-tile, .film-preview-visual, .video-feature-photo, .moments-grid li"))];
  const photoFrames="figure, .gallery-tile";
  if("IntersectionObserver" in window){
@@ -84,9 +84,31 @@ if(viewer&&tiles.length){
  const display=$(".lightbox-image",viewer),count=$(".lightbox-count",viewer);
  const close=$(".lightbox-close",viewer),prev=$(".lightbox-prev",viewer),next=$(".lightbox-next",viewer);
  let selected=0,origin=null;
- const show=()=>{selected=(selected+tiles.length)%tiles.length;const img=$("img",tiles[selected]);display.src=img.getAttribute("src");display.alt=img.alt;count.textContent=String(selected+1).padStart(2,"0")+" / "+String(tiles.length).padStart(2,"0")};
+ let pool=tiles, shown=18;
+ const more=$("[data-photos-more]");
+ const filters=$$(".je-gallery-filters button");
+ const renderPhotos=()=>{
+   tiles.forEach(tile=>tile.hidden=true);
+   pool.slice(0,shown).forEach(tile=>tile.hidden=false);
+   if(more)more.hidden=shown>=pool.length;
+   const result=$("[data-gallery-result]");
+   if(result)result.textContent="Showing "+Math.min(shown,pool.length)+" of "+pool.length+" photos";
+ };
+ const chooseFilter=(button)=>{
+   const kind=button.dataset.photoFilter;shown=18;
+   pool=tiles.filter(tile=>kind==="all"||tile.dataset.galleryKind===kind);
+   filters.forEach(item=>item.setAttribute("aria-pressed",String(item===button)));
+   renderPhotos();
+ };
+ if(filters.length){
+   $(".je-gallery-filters").hidden=false;
+   chooseFilter(filters[0]);
+   filters.forEach(button=>button.addEventListener("click",()=>chooseFilter(button)));
+   more?.addEventListener("click",()=>{const old=shown;shown+=18;renderPhotos();pool[old]?.focus({preventScroll:true});pool[old]?.scrollIntoView({block:"nearest"});});
+ }
+ const show=()=>{selected=(selected+pool.length)%pool.length;const img=$("img",pool[selected]);display.src=img.getAttribute("src");display.alt=img.alt;count.textContent=String(selected+1).padStart(2,"0")+" / "+String(pool.length).padStart(2,"0")};
  const dismiss=()=>{viewer.classList.remove("open");viewer.setAttribute("aria-hidden","true");document.body.classList.remove("viewer-open");display.removeAttribute("src");origin?.focus()};
- tiles.forEach((tile,i)=>tile.addEventListener("click",()=>{origin=document.activeElement;selected=i;show();viewer.classList.add("open");viewer.setAttribute("aria-hidden","false");document.body.classList.add("viewer-open");close.focus()}));
+ tiles.forEach(tile=>tile.addEventListener("click",()=>{origin=document.activeElement;selected=pool.indexOf(tile);show();viewer.classList.add("open");viewer.setAttribute("aria-hidden","false");document.body.classList.add("viewer-open");close.focus()}));
  close.addEventListener("click",dismiss);
  prev.addEventListener("click",()=>{selected--;show()});
  next.addEventListener("click",()=>{selected++;show()});

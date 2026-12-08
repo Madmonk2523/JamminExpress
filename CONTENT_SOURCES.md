@@ -47,3 +47,29 @@ The two added authentic source images are remotely loaded, not yet copied into t
 - https://jamminexpress.com/wp-content/uploads/2021/12/rsw_1440h_1440-7.webp
 - https://jamminexpress.com/wp-content/uploads/2021/09/fmf_11299.jpg
 These must be downloaded and served locally **before** retiring/migrating the old WordPress website. The two photos are not repeated across pages.
+
+
+## November photo review (private; not cleared for publication)
+
+- `photos/jammin-crew-dancing.webp`: Jason’s transfer, `IMG_202610011949505.JPEG`; 2048 × 1365.
+- `photos/dance-floor-fog.webp`: Jason’s transfer, `IMG_202610011949508.JPEG`; 2048 × 1365.
+- `photos/mitzvah-dance-floor.webp`: Jason’s transfer, `sv.jpg`; 2048 × 1365.
+- `photos/face-off-scoreboards.webp`: Jason’s transfer, `035 By Carlos Aristizabal DSC06817.JPG`; 2048 × 1365.
+- `photos/dj-at-the-decks.webp`: Jason’s transfer, `br.jpg`; 2048 × 1365.
+- `photos/dance-floor-motivators.webp`: Jason’s transfer, `AvaMitzvah_May9_2026JBlautPhoto-0W6A0088.jpg`; 2048 × 1365.
+- `photos/led-dj-booth.webp`: Jason’s transfer, `RiverMitzvah_Aug8_26_JBlautPhoto-5057.jpg`; 2048 × 1365.
+- `photos/red-lit-dance-floor.webp`: Jason’s transfer, `Nathan_Mitzvah_Sep_2026-8E2A9597.jpg`; 2048 × 1366.
+- `photos/mc-with-crowd.webp`: Jason’s transfer, `0W6A0143Ava_May9_26_JBlautPhoto.jpg`; 2048 × 1150.
+- `photos/broadway-party-crew.webp`: Jason’s transfer, `844670815_1629565665235381_6405083705122410803_n.jpg`; 2048 × 1366.
+- `photos/multigenerational-dance-floor.webp`: Jason’s transfer, `SamuelK_Mitzvah_Nov12_2026_JBlautPhoto-4222.jpg`; 2048 × 1365.
+- `photos/dance-floor-entrance.webp`: Jason’s transfer, `vss.jpg`; 2048 × 1365.
+- `photos/mc-leading-the-room.webp`: Jason’s transfer, `Victoria_Genova_Photography-62_websize.jpg`; 1200 × 800.
+- `photos/game-show-teammates.webp`: Jason’s transfer, `SamuelK_Mitzvah_Nov12_2026_JBlautPhoto-2459.jpg`; 2048 × 1463.
+
+Keep visible photographer marks. Confirm permitted use and credits with Jason before deployment. The wedding image is unchanged; the transfer did not provide a verified wedding replacement. The video is not included.
+
+## December 8 redesign and media archive
+
+The Gallery includes all 58 distinct still images from the renewed Dropbox transfer and five existing photos. Reused web copies and new WebP exports retain the visible photographer marks. The homepage has one click-to-play 14-second silent excerpt from Jason’s supplied bar mitzvah recap; the long source file is not published. Confirm permissions and photo credits before wider distribution.
+
+Portledge Ping Pong provided the reference for strong type and useful interaction. Event Factor and Rock With U were reviewed for how entertainment companies organize types of events and showcase their work. No reference-site code, copy, or photos were reused. The existing inquiry keeps its explicitly labeled email-compose behavior; no delivery provider or live form transport was added.
