@@ -109,3 +109,47 @@
     button.hidden = false;
   });
 })();
+
+/* One scene at a time, selected by the visitor. Without JS, all scenes remain visible. */
+(() => {
+  const carousel = document.querySelector('[data-scene-carousel]');
+  if (!carousel) return;
+  const nav = carousel.querySelector('.je-scene-nav');
+  const tabs = Array.from(nav.querySelectorAll('[data-scene-tab]'));
+  const panels = Array.from(carousel.querySelectorAll('[data-scene-panel]'));
+  if (!tabs.length || tabs.length !== panels.length) return;
+
+  const select = (index, focus = false) => {
+    tabs.forEach((tab, i) => {
+      const active = i === index;
+      tab.setAttribute('aria-selected', String(active));
+      tab.tabIndex = active ? 0 : -1;
+      panels[i].hidden = !active;
+    });
+    if (focus) tabs[index].focus({preventScroll: true});
+  };
+
+  nav.setAttribute('role', 'tablist');
+  tabs.forEach((tab, i) => {
+    tab.id = 'je-scene-tab-' + (i + 1);
+    panels[i].id = 'je-scene-panel-' + (i + 1);
+    tab.setAttribute('role', 'tab');
+    tab.setAttribute('aria-controls', panels[i].id);
+    panels[i].setAttribute('role', 'tabpanel');
+    panels[i].setAttribute('aria-labelledby', tab.id);
+    panels[i].tabIndex = 0;
+    tab.addEventListener('click', () => select(i));
+    tab.addEventListener('keydown', event => {
+      let next;
+      if (event.key === 'ArrowLeft') next = (i - 1 + tabs.length) % tabs.length;
+      else if (event.key === 'ArrowRight') next = (i + 1) % tabs.length;
+      else if (event.key === 'Home') next = 0;
+      else if (event.key === 'End') next = tabs.length - 1;
+      else return;
+      event.preventDefault();
+      select(next, true);
+    });
+  });
+  select(0);
+  nav.hidden = false;
+})();
