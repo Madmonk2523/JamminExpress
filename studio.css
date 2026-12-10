@@ -231,3 +231,7 @@ body:not(.je-home) .photo-masthead.je-split p{margin:18px 0 0}
 .je-scene-nav button{min-width:0;line-height:1.25;overflow-wrap:anywhere}
 .je-scene-nav button:focus-visible,.je-scene:focus-visible{outline:2px solid #fff;outline-offset:-4px}
 .je-scene-copy{min-width:0;overflow-wrap:break-word}
+
+/* Keep breathing room between display headings and their supporting copy. */
+.je-panel-copy h3,.je-scene-copy h3,.je-service-grid h2{line-height:1.04}
+.je-panel-copy h3+p,.je-scene-copy h3+p,.je-service-grid h2+p{margin-top:clamp(12px,1.3vw,20px)}
