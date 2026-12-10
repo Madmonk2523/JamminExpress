@@ -1,4 +1,4 @@
-/* Purposeful, keyboard-operable event selector and a scroll-driven photo sequence. */
+/* Keyboard-operable event selector. */
 (() => {
   const list = document.querySelector('.je-event-list');
   const tabs = [...document.querySelectorAll('[data-event-tab]')];
@@ -28,49 +28,6 @@
   });
   choose(0);
   list.hidden = false;
-})();
-
-(() => {
-  const reel = document.querySelector('.je-reel');
-  if (!reel) return;
-  const panels = [...reel.querySelectorAll('[data-scene-panel]')];
-  const buttons = [...reel.querySelectorAll('[data-scene-tab]')];
-  const nav = reel.querySelector('.je-scene-nav');
-  const track = reel.querySelector('.je-reel-track');
-  const frame = reel.querySelector('.je-reel-frame');
-  const mode = matchMedia('(min-width:801px) and (min-height:625px) and (prefers-reduced-motion:no-preference)');
-  if (!panels.length || panels.length !== buttons.length) return;
-  reel.classList.add('has-controls');
-  nav.hidden = false;
-  let current = 0, manualAt = null, ticking = false;
-  const show = (i) => {
-    current = i;
-    panels.forEach((panel,j) => {
-      const isCurrent = i === j;
-      panel.hidden = !mode.matches && !isCurrent;
-      panel.classList.toggle('is-current',isCurrent);
-      panel.setAttribute('aria-hidden',String(!isCurrent));
-      buttons[j].setAttribute('aria-pressed',String(isCurrent));
-    });
-  };
-  const update = () => {
-    ticking = false;
-    if (!mode.matches || (manualAt !== null && Math.abs(scrollY - manualAt) < 36)) return;
-    manualAt = null;
-    const pos = track.getBoundingClientRect();
-    if (pos.bottom < 0 || pos.top > innerHeight) return;
-    const pin = parseFloat(getComputedStyle(frame).top) || 0;
-    const progress = Math.min(.999,Math.max(0,(pin - pos.top) / Math.max(1,pos.height - frame.offsetHeight)));
-    const i = Math.floor(progress * panels.length);
-    if (current !== i) show(i);
-  };
-  const queue = () => {if (!ticking) {ticking = true; requestAnimationFrame(update);}};
-  const configure = () => {manualAt = null; reel.classList.toggle('is-pinned',mode.matches);show(current);queue();};
-  buttons.forEach((button,i) => button.addEventListener('click',() => {manualAt = scrollY;show(i);}));
-  addEventListener('scroll',queue,{passive:true});
-  addEventListener('resize',queue,{passive:true});
-  mode.addEventListener('change',configure);
-  configure();
 })();
 
 (() => {
