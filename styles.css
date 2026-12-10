@@ -506,3 +506,15 @@ body{background:#f8f9f7}
  .event-story.is-scroll .event-story-scenes{aspect-ratio:1.1;max-height:56svh}
 }
 @media (prefers-reduced-motion:reduce){.event-story .event-scene{transition:none!important}}
+
+/* Ready-to-send inquiry, with a browser-only copy fallback. */
+#contact-form[hidden], .inquiry-copy-fallback[hidden]{display:none!important}
+.inquiry-actions{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:.65rem;align-items:stretch}
+.inquiry-actions .button{min-height:48px;margin:0;white-space:normal;text-align:center;justify-content:center}
+.inquiry-actions .inquiry-copy{color:#192437;background:#fff;border:1px solid #aab4be}
+.inquiry-actions .inquiry-copy:hover{background:#f1f4f7;border-color:#192437}
+.contact-form .form-note{font-size:.85rem;color:#46545c}
+.contact-form .form-note a{text-decoration:underline;text-underline-offset:.18em;overflow-wrap:anywhere}
+.inquiry-copy-fallback{margin-top:1rem}
+.inquiry-copy-fallback textarea{margin-top:.35rem;white-space:pre-wrap}
+@media(max-width:440px){.inquiry-actions{grid-template-columns:1fr}}

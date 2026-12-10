@@ -133,14 +133,34 @@ if(date){date.min=today();date.addEventListener("focus",()=>date.min=today())}
 if(form){
  const q=new URLSearchParams(location.search),occasion=$("#occasion");
  if(occasion){const target=q.get("occasion");if(target){const opt=Array.from(occasion.options).find(o=>o.value.toLowerCase()===target.toLowerCase());if(opt)occasion.value=opt.value}}
- form.addEventListener("submit",e=>{
-  e.preventDefault();if(!form.reportValidity())return;
+ const status=$("#form-status"),copy=$("#inquiry-copy"),fallback=$("#inquiry-copy-fallback"),copyText=$("#inquiry-copy-text");
+ const buildInquiry=()=>{
   const data=new FormData(form),val=k=>String(data.get(k)||"").trim();
   const subject="Event inquiry — "+val("occasion")+" — "+val("name");
   const lines=["Hello Jammin Express,","","I'd like to inquire about entertainment for an event.","","Name: "+val("name"),"Email: "+val("email"),"Phone: "+(val("phone")||"Not provided"),"Event: "+val("occasion"),"Date: "+(val("date")||"Not selected"),"Location: "+(val("location")||"Not yet decided"),"Details: "+(val("message")||"Please contact me to discuss."),"","Thank you."];
-  const status=$("#form-status");if(status)status.textContent="Your email app should open now. Review the prepared message and press Send to complete your inquiry.";
-  location.href="mailto:jason@jamminexpress.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(lines.join("\n"));
+  return {subject,body:lines.join("\n")};
+ };
+ form.addEventListener("submit",e=>{
+  e.preventDefault();if(!form.reportValidity())return;
+  const {subject,body}=buildInquiry();
+  if(status)status.textContent="Review the draft and press Send in your email app. If it didn’t open, use Copy inquiry.";
+  location.href="mailto:jason@jamminexpress.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
  });
+ copy?.addEventListener("click",async()=>{
+  if(!form.reportValidity())return;
+  const {subject,body}=buildInquiry(),details="Subject: "+subject+"\n\n"+body;
+  try {
+   if(!navigator.clipboard?.writeText)throw new Error("Clipboard unavailable");
+   await navigator.clipboard.writeText(details);
+   fallback.hidden=true;copyText.value="";
+   status.textContent="Inquiry copied. Paste it into an email to jason@jamminexpress.com and send it when ready.";
+  } catch {
+   fallback.hidden=false;copyText.value=details;copyText.focus();copyText.select();
+   status.textContent="Select and copy the inquiry below, then email it to jason@jamminexpress.com.";
+  }
+ });
+ form.addEventListener("input",()=>{if(fallback&&!fallback.hidden){fallback.hidden=true;copyText.value="";status.textContent="Details updated. Open a new draft or copy the updated inquiry.";}});
+ form.hidden=false;
 }
 })();
 // One scroll-driven scene at a time, with explicit controls and a static fallback.
